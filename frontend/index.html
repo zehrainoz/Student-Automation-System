@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Automation Frontend</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Student Automation System</h1>
+
+    <div class="form-section">
+      <h2>Register</h2>
+      <input id="regUserName" placeholder="Username">
+      <input id="regPassword" type="password" placeholder="Password">
+      <input id="regFullName" placeholder="Full Name">
+      <input id="regEmail" placeholder="Email">
+      <input id="regRole" placeholder="Role (Admin/Teacher/Student)">
+      <input id="regBranchOrNumber" placeholder="Branch or StudentNumber">
+      <button onclick="register()">Register</button>
+      <pre id="regResult"></pre>
+    </div>
+
+    <div class="form-section">
+      <h2>Login</h2>
+      <input id="loginUserName" placeholder="Username">
+      <input id="loginPassword" type="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <pre id="loginResult"></pre>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
