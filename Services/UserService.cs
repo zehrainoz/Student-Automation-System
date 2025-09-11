@@ -70,24 +70,20 @@ namespace StudentAutomationSystem.Api.Services
         //Authenticates a user by verifying username and password hash
         public async Task<string> LoginAsync(string userName, string password)
         {   
-            //Searches the user by userName
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.UserName == userName);
+            try
+    {
+        var user = await _context.Users.FirstOrDefaultAsync(u => u.UserName == userName);
+        if (user == null) return "User not found.";
 
-            if (user == null)
-            {
-                return "User not found.";
-            }
+        var passwordHash = Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(password)));
+        if (user.PasswordHash != passwordHash) return "Login failed: incorrect password.";
 
-            //Computes hash of the provided password
-            var passwordHash = Convert.ToBase64String(SHA256.HashData(Encoding.UTF8.GetBytes(password)));
-
-            //Compares stored hash with computed hash
-            if (user.PasswordHash != passwordHash)
-            {
-                return "Login failed: incorrect password.";
-            }
-
-            return $"Login successful! Welcome, {user.FullName}.";
+        return $"Login successful! Welcome, {user.FullName}.";
+    }
+    catch (Exception ex)
+    {
+        return $"Error: {ex.Message}";
+    }
         }
 
     }

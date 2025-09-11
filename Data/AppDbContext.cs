@@ -13,5 +13,16 @@ namespace StudentAutomationSystem.Api.Data
         public DbSet<Teacher> Teachers { get; set; }
         public DbSet<Student> Students { get; set; }
 
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<User>()
+                .HasDiscriminator<string>("Discriminator")
+                .HasValue<User>("User")
+                .HasValue<Admin>("Admin")
+                .HasValue<Teacher>("Teacher")
+                .HasValue<Student>("Student");
+
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }
